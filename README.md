@@ -1,2 +1,2 @@
 # pokemon-exam-c
-Programming 3 final exam project
+Pokemon themed text-based strategy game for Computer Programming 3 final project
