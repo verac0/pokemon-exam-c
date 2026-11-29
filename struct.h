@@ -4,12 +4,12 @@
 typedef struct{
     char atkName[];
     char defName[];
-    float multiplier[];
+    float multiplier;
 }TypeEffect;
 //-----------------------------Type
 typedef struct{
     char name[];
-    TypeEffect effect[19];
+    TypeEffect effects[19];
 }Type;
 //----------------------------category
 typedef enum{
@@ -17,11 +17,11 @@ typedef enum{
     PHYSICAL
 }Category;
 //-----------------------------Move
-typedef struck{
+typedef struct{
     char name[];
     Type type;
     Category category;
-    int power;
+    float power;
     int range;
 }Move;
 //-----------------------------Pos
@@ -34,18 +34,18 @@ typedef struct{
     char name[];
     Type types[2];
     int maxHP;
-    int currentHP:
+    int currentHP;
     int attack;
     int defense;
-    int spATK;
-    int spDEF;
+    int spAtk;
+    int spDef;
     int speed;
     Move moves[4];
 }Pokemon;
 //-----------------------------Player
 typedef struct{
     char name[];
-    pokemon pokemons[6];
+    Pokemon pokemons[6];
     int currentIndex;
     Position positions;
 }Player;
