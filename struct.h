@@ -19,7 +19,7 @@ typedef enum{
 //-----------------------------Move
 typedef struck{
     char name[];
-    Type type[];
+    Type type;
     Category category;
     int power;
     int range;
@@ -47,7 +47,7 @@ typedef struct{
     char name[];
     pokemon pokemons[6];
     int currentIndex;
-    Position positions[];
+    Position positions;
 }Player;
 //---------------------------RoundLog
 typedef struct{
