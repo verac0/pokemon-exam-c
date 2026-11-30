@@ -1,14 +1,15 @@
 #ifndef STRUCTS_H
 #define STRUCTS_H
+ 
 //-----------------------------Typeeffect
 typedef struct{
-    char atkName[];
-    char defName[];
+    char atkName[40];
+    char defName[40];
     float multiplier;
 }TypeEffect;
 //-----------------------------Type
 typedef struct{
-    char name[];
+    char name[40];
     TypeEffect effects[19];
 }Type;
 //----------------------------category
@@ -18,7 +19,7 @@ typedef enum{
 }Category;
 //-----------------------------Move
 typedef struct{
-    char name[];
+    char name[40];
     Type type;
     Category category;
     float power;
@@ -31,7 +32,7 @@ typedef struct{
 }Position;
 //-----------------------------Pokemon
 typedef struct{
-    char name[];
+    char name[40];
     Type types[2];
     int maxHP;
     int currentHP;
@@ -44,7 +45,7 @@ typedef struct{
 }Pokemon;
 //-----------------------------Player
 typedef struct{
-    char name[];
+    char name[40];
     Pokemon pokemons[6];
     int currentIndex;
     Position positions;
