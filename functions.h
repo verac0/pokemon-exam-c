@@ -1,3 +1,3 @@
 #ifdef FUNCTIONS_H
 #define FUNCTIONS_H
-#include "structs.h"
+#include "struct.h"
