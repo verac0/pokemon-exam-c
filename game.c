@@ -4,16 +4,62 @@
 #include "functions.h"
 
 
+
+//-----------------------------------------------calculate dis
+int distance(Position first, Position second){
+    int dx = first.x -second.x;
+    int dy = first.y - second.y;
+    if(dx <0){
+        dx = -dx;
+    }
+    if(dy <0){
+        dy = -dy;
+    }
+    return dx+dy;
+}
+//-------------------------------------------------game board
+void gameBoard(const Player *p1, const Player *p2) {
+    char board[10][10];
+    const Pokemon *pokemon1;
+    const Pokemon *pokemon2;
+    int x,y;
+    for (y = 0; y <10; y++) {
+        for (x = 0; x <10; x++) {
+            board[y][x] = '.';
+        }
+    }
+    board[p1->position.y][p1->position.x] = '1';
+    board[p2->position.y][p2->position.x] = '2';
+  
+    printf("\n  ");
+    for (x = 0; x <10;x++) {
+        printf("%d ",x);
+    }
+    printf("\n");
+    for (y =0; y <10;y++) {
+        printf("%d ",y);
+        for (x = 0; x <10;x++) {
+            printf("%c ", board[y][x]);
+        }
+        printf("\n");
+    }
+    pokemon1 = &p1->Pokemons[p1->currentIndex];
+    pokemon2 = &p2->Pokemons[p2->currentIndex];
+
+    printf("1: %s HP: %d /%d Pos: (%d ,%d)\n", pokemon1->name, pokemon1->currentHP, pokemon1->maxHP, p1->position.x, p1->position.y);
+    printf("2: %s HP: %d/%d Pos: (%d,%d)\n", pokemon2->name, p2->currentHP, p2->maxHP, p2->position.x, p2->position.y);
+    printf("Distance: %d\n\n", distance(p1->position, p2->position));
+}
 /*
-- Struct definitions
-- initializeTypes
-- initializeMoves (with dynamic allocation)
-- initializePokemons (with dynamic allocation
-- initialize
-- printBoard and calculateDistance
-- round and applyDamage
-- game with the battle history
-- freeMemory and memory leak fixes
-- Scanned report
+1- Struct definitions
+2- initializeTypes
+3- initializeMoves (with dynamic allocation)
+4- initializePokemons (with dynamic allocation
+5- initialize
+6- printBoard and calculateDistance---------------tekrar kontrol et 
+7- round and applyDamage
+8- game with the battle history
+9- freeMemory and memory leak fixes
+F- Scanned report
 
 */
