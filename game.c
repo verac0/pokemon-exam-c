@@ -1,5 +1,8 @@
-
+#include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include "functions.h"
+
 
 /*
 - Struct definitions
