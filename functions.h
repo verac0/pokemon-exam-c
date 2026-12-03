@@ -1,6 +1,6 @@
 #ifdef FUNCTIONS_H
 #define FUNCTIONS_H
-#include "struct.h"
+#include "structs.h"
 
 void initializeTypes(Type types[]);
 void initializeMoves(Move **Moves,const Type types[]);
