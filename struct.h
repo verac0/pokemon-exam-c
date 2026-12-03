@@ -12,7 +12,7 @@ typedef struct{
     char name[40];
     TypeEffect effects[19];
 }Type;
-//----------------------------category
+//----------------------------move category
 typedef enum{
     SPECIAL,
     PHYSICAL
