@@ -46,7 +46,7 @@ void printBoard(const Player *p1, const Player *p2) {
     pokemon1 = &p1->Pokemons[p1->currentIndex];
     pokemon2 = &p2->Pokemons[p2->currentIndex];
 
-    printf("1: %s HP: %d /%d Pos: (%d ,%d)\n", pokemon1->name, pokemon1->currentHP, pokemon1->maxHP, p1->position.x, p1->position.y);
+    printf("1: %s HP: %d/%d Pos: (%d ,%d)\n", pokemon1->name, pokemon1->currentHP, pokemon1->maxHP, p1->position.x, p1->position.y);
     printf("2: %s HP: %d/%d Pos: (%d,%d)\n", pokemon2->name, pokemon2->currentHP, pokemon2->maxHP, p2->position.x, p2->position.y);
     printf("Distance: %d\n\n", calculateDistance(p1->position, p2->position));
 }
