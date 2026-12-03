@@ -6,7 +6,7 @@
 
 
 //-----------------------------------------------calculate dis
-int distance(Position first, Position second){
+int calculateDistance(Position first, Position second){
     int dx = first.x -second.x;
     int dy = first.y - second.y;
     if(dx <0){
@@ -18,7 +18,7 @@ int distance(Position first, Position second){
     return dx+dy;
 }
 //-------------------------------------------------game board
-void gameBoard(const Player *p1, const Player *p2) {
+void printBoard(const Player *p1, const Player *p2) {
     char board[10][10];
     const Pokemon *pokemon1;
     const Pokemon *pokemon2;
@@ -48,7 +48,7 @@ void gameBoard(const Player *p1, const Player *p2) {
 
     printf("1: %s HP: %d /%d Pos: (%d ,%d)\n", pokemon1->name, pokemon1->currentHP, pokemon1->maxHP, p1->position.x, p1->position.y);
     printf("2: %s HP: %d/%d Pos: (%d,%d)\n", pokemon2->name, pokemon2->currentHP, pokemon2->maxHP, p2->position.x, p2->position.y);
-    printf("Distance: %d\n\n", distance(p1->position, p2->position));
+    printf("Distance: %d\n\n", calculateDistance(p1->position, p2->position));
 }
 /*
 1- Struct definitions
