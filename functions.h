@@ -3,5 +3,9 @@
 #include "struct.h"
 
 void initializeTypes(Type types[]);
-void initializeMoves(Move moves[]);
-void initializePokemons(Pokemon pokemons[]);
+void initializeMoves(Move **Moves,const Type types[]);
+void initializePokemons(Pokemon **Pokemons,int *pokemonCount);
+
+int calculateDistance(Position a Position b);
+void printBoard(const Player *p1, const Player *p2);
+#endif
