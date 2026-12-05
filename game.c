@@ -17,6 +17,19 @@ void initializeTypes(Type Types[18]){
     }
     fclose(fp);
 }
+//----------------------------------------------------Moves initialize
+void initializeMoves(Move **Moves.int *moveCount,Type Types[18]){
+    FILE *fp=fopen("moves.txt","r");
+    char moveName[];
+    char typeName[];
+    char categoryName[];
+    float power;
+    int count=0;
+    while (fscanf(fp, "%s %s %s %f", moveName, typeName, categoryName, &power) == 4) {
+        count++;
+    }
+    fclose(fp);
+}
 
 //-------------------------------------------------calculate dis
 int calculateDistance(Position first, Position second){
