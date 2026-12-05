@@ -3,9 +3,22 @@
 #include <string.h>
 #include "functions.h"
 
+//------------------------------------------------Types initialize 
+void initializeTypes(Type Types[18]){
+    File *fp = fopem("types.txt","r");
+    int i,j;
+    for (i =0; i <18; i++){
+        if(fscanf(fp, "%s",Types[i].name)!=1){
+            break;
+        }
+        for (j = 0; j < 18; j++) {
+            strcpy(Types[i].effects[j].atkName, Types[i].name);
+            fscanf(fp, "%s %lf", Types[i].effects[j].defName, &Types[i].effects[j].multiplier);
+    }
+    fclose(fp);
+}
 
-
-//-----------------------------------------------calculate dis
+//-------------------------------------------------calculate dis
 int calculateDistance(Position first, Position second){
     int dx = first.x -second.x;
     int dy = first.y - second.y;
@@ -17,6 +30,7 @@ int calculateDistance(Position first, Position second){
     }
     return dx+dy;
 }
+
 //-------------------------------------------------game board
 void printBoard(const Player *p1, const Player *p2) {
     char board[10][10];
@@ -51,15 +65,14 @@ void printBoard(const Player *p1, const Player *p2) {
     printf("Distance: %d\n\n", calculateDistance(p1->position, p2->position));
 }
 /*
-1- Struct definitions
-2- initializeTypes
-3- initializeMoves (with dynamic allocation)
-4- initializePokemons (with dynamic allocation
-5- initialize
+1- Struct definitions---------------done
+2- initializeTypes--------------done?tekrar kontrol et 
+3- initializeMoves (with dynamic allocation)--------
+4- initializePokemons (with dynamic allocation-------
+5- initialize------
 6- printBoard and calculateDistance---------------tekrar kontrol et 
-7- round and applyDamage
-8- game with the battle history
-9- freeMemory and memory leak fixes
-F- Scanned report
-
+7- round and applyDamage-------------
+8- game with the battle history------------
+9- freeMemory and memory leak fixes---------
+F- Scanned report------------
 */
