@@ -69,9 +69,9 @@ void initialize(Type Types[18],Move **Moves,int *moveCount,Pokemon **Pokemons,in
 
 }
 //6-------------------------------------------------Calculate distance
-int calculateDistance(Position first, Position second){
-    int dx = first.x -second.x;
-    int dy = first.y - second.y;
+int calculateDistance(Position pos1, Position pos2){
+    int dx = pos1.x -pos2.x;
+    int dy = pos1.y - pos2.y;
     if(dx <0){
         dx = -dx;
     }
