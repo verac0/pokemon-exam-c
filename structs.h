@@ -27,8 +27,8 @@ typedef struct{
 }Move;
 //-----------------------------Pos
 typedef struct{
-    int x;// 0-9 sol to sağa
-    int y;// 0-9 yukarı to aşağı
+    int x;// left to right
+    int y;// up to down
 }Position;
 //-----------------------------Pokemon
 typedef struct{
