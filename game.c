@@ -7,29 +7,34 @@
 void initializeTypes(Type Types[18]){
     File *fp = fopen("types.txt","r");
     int i,j;
-    if (fp == NULL) {
-        printf("ERROR!! Can't open types.txt\n");
-        break;
+    if (fp == NULL){
+        printf("!!ERROR!! Can't open types.txt\n");
+        exit(1);
     }
     for (i =0; i <18; i++){
         if(fscanf(fp, "%s",Types[i].name)!=1){
             break;
         }
-        for (j = 0; j < 18; j++) {
+        for (j = 0; j < 18; j++){
             strcpy(Types[i].effects[j].atkName, Types[i].name);
             fscanf(fp, "%s %lf", Types[i].effects[j].defName, &Types[i].effects[j].multiplier);
+        }
     }
     fclose(fp);
 }
 //3----------------------------------------------------Moves initialize
 void initializeMoves(Move **Moves.int *moveCount,Type Types[18]){
     FILE *fp=fopen("moves.txt","r");
+    if (fp == NULL){
+        printf("!!ERROR!! Can't open moves.txt\n");
+        exit(1);
+    }
     char moveName[40];
     char typeName[20];
     char categoryName[20];
     float power;
     int count=0;
-    while (fscanf(fp, "%s %s %s %f", moveName, typeName, categoryName, &power) == 4) {
+    while (fscanf(fp, "%s %s %s %f", moveName, typeName, categoryName, &power) == 4){
         count++;
     }
     fclose(fp);
@@ -42,10 +47,26 @@ void initializePokemon(Pokemon **Pokemons,int *pokemonCount,Type Types[18],Move 
     char type2Name[20];
     int hp,atk,def,spAtk,spDef,speed;
     int count=0;
-    while (fscanf(fp, "%s %s %s %d %d%d %d %d %d", pokemonName, type1Name, type2Name, &hp, &atk, &def, &spAtk, &spDef, &speed) == 9) {
+    while (fscanf(fp, "%s %s %s %d %d%d %d %d %d", pokemonName, type1Name, type2Name, &hp, &atk, &def, &spAtk, &spDef, &speed) == 9){
         count++;
     }
     fclose(fp);
+}
+//5-----------------------------------------------------Inıtialize
+void initialize(Type Types[18],Move **Moves,int *moveCount,Pokemon **Pokemons,int *pokemonCount,Player *Player1,Player *Player2){
+    srand(time(NULL));
+    initializeTypes(Types);
+    initializeMoves(Moves,moveCount,Types);
+    initializePokemon(Pokemons,pokemonCount,Types,*Moves,*moveCount);
+
+    strcpy(p1->name,"Player 1");
+    strcpy(p1->name,"Player 1");
+    //_______start point
+    p1->position.x=0;
+    p1->position.y=4;
+    p2->position.x=9;   
+    p2->position.y=4;
+
 }
 //6-------------------------------------------------Calculate distance
 int calculateDistance(Position first, Position second){
