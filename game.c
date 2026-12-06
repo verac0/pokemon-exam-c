@@ -5,8 +5,12 @@
 
 //2------------------------------------------------Types initialize 
 void initializeTypes(Type Types[18]){
-    File *fp = fopem("types.txt","r");
+    File *fp = fopen("types.txt","r");
     int i,j;
+    if (fp == NULL) {
+        printf("ERROR!! Can't open types.txt\n");
+        break;
+    }
     for (i =0; i <18; i++){
         if(fscanf(fp, "%s",Types[i].name)!=1){
             break;
