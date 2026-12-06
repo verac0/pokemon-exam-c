@@ -79,11 +79,11 @@ void printBoard(const Player *p1, const Player *p2) {
 }
 /*
 1- Struct definitions---------------done
-2- initializeTypes--------------done?tekrar kontrol et 
+2- initializeTypes--------------done? 
 3- initializeMoves (with dynamic allocation)--------
 4- initializePokemons (with dynamic allocation-------
 5- initialize------
-6- printBoard and calculateDistance---------------tekrar kontrol et 
+6- printBoard and calculateDistance---------------done?tekrar kontrol et 
 7- round and applyDamage-------------
 8- game with the battle history------------
 9- freeMemory and memory leak fixes---------
