@@ -3,7 +3,7 @@
 #include <string.h>
 #include "functions.h"
 
-//------------------------------------------------Types initialize 
+//2------------------------------------------------Types initialize 
 void initializeTypes(Type Types[18]){
     File *fp = fopem("types.txt","r");
     int i,j;
@@ -17,7 +17,7 @@ void initializeTypes(Type Types[18]){
     }
     fclose(fp);
 }
-//----------------------------------------------------Moves initialize
+//3----------------------------------------------------Moves initialize
 void initializeMoves(Move **Moves.int *moveCount,Type Types[18]){
     FILE *fp=fopen("moves.txt","r");
     char moveName[];
@@ -30,8 +30,20 @@ void initializeMoves(Move **Moves.int *moveCount,Type Types[18]){
     }
     fclose(fp);
 }
-
-//-------------------------------------------------calculate dis
+//4-----------------------------------------------------Pokemon initialize
+void initializePokemon(Pokemon **Pokemons,int *pokemonCount,Type Types[18],Move Moves[],int moveCount){
+    FILE *fp=fopen("pokemon.txt","r");
+    char pokemonName[40];
+    char type1Name[20];
+    char type2Name[20];
+    int hp,atk,def,spAtk,spDef,speed;
+    int count=0;
+    while (fscanf(fp, "%s %s %s %d %d%d %d %d %d", pokemonName, type1Name, type2Name, &hp, &atk, &def, &spAtk, &spDef, &speed) == 9) {
+        count++;
+    }
+    fclose(fp);
+}
+//6-------------------------------------------------Calculate distance
 int calculateDistance(Position first, Position second){
     int dx = first.x -second.x;
     int dy = first.y - second.y;
@@ -44,7 +56,7 @@ int calculateDistance(Position first, Position second){
     return dx+dy;
 }
 
-//-------------------------------------------------game board
+//6-------------------------------------------------Game board
 void printBoard(const Player *p1, const Player *p2) {
     char board[10][10];
     const Pokemon *pokemon1;
@@ -73,8 +85,8 @@ void printBoard(const Player *p1, const Player *p2) {
     pokemon1 = &p1->Pokemons[p1->currentIndex];
     pokemon2 = &p2->Pokemons[p2->currentIndex];
 
-    printf("1: %s HP: %d/%d Pos: (%d ,%d)\n", pokemon1->name, pokemon1->currentHP, pokemon1->maxHP, p1->position.x, p1->position.y);
-    printf("2: %s HP: %d/%d Pos: (%d,%d)\n", pokemon2->name, pokemon2->currentHP, pokemon2->maxHP, p2->position.x, p2->position.y);
+    printf("1: %s HP: %d/%d Position:(%d ,%d)\n", pokemon1->name, pokemon1->currentHP, pokemon1->maxHP, p1->position.x, p1->position.y);
+    printf("2: %s HP: %d/%d Position:(%d,%d)\n", pokemon2->name, pokemon2->currentHP, pokemon2->maxHP, p2->position.x, p2->position.y);
     printf("Distance: %d\n\n", calculateDistance(p1->position, p2->position));
 }
 /*
