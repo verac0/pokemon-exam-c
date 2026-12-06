@@ -20,9 +20,9 @@ void initializeTypes(Type Types[18]){
 //3----------------------------------------------------Moves initialize
 void initializeMoves(Move **Moves.int *moveCount,Type Types[18]){
     FILE *fp=fopen("moves.txt","r");
-    char moveName[];
-    char typeName[];
-    char categoryName[];
+    char moveName[40];
+    char typeName[20];
+    char categoryName[20];
     float power;
     int count=0;
     while (fscanf(fp, "%s %s %s %f", moveName, typeName, categoryName, &power) == 4) {
