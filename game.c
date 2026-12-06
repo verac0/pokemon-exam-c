@@ -80,7 +80,6 @@ int calculateDistance(Position pos1, Position pos2){
     }
     return dx+dy;
 }
-
 //6-------------------------------------------------Game board
 void printBoard(const Player *p1, const Player *p2) {
     char board[10][10];
