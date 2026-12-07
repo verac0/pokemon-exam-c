@@ -23,20 +23,50 @@ void initializeTypes(Type Types[18]){
     fclose(fp);
 }
 //3----------------------------------------------------Moves initialize
-void initializeMoves(Move **Moves.int *moveCount,Type Types[18]){
+void initializeMoves(Move **Moves,int *moveCount,Type Types[18]){
     FILE *fp=fopen("moves.txt","r");
     if (fp == NULL){
         printf("!!ERROR!! Can't open moves.txt\n");
         exit(1);
     }
-    char moveName[40];
-    char typeName[20];
-    char categoryName[20];
+    int i,j;
+    char moveName[40], typeName[20], categoryName[20];
     float power;
     int count=0;
     while (fscanf(fp, "%s %s %s %f", moveName, typeName, categoryName, &power) == 4){
         count++;
     }
+    *Moves =(Move*)malloc(count * sizeof(Move));
+    if(*Moves == NULL) {
+        printf("!!ERROR!! memory allocation\n");
+        fclose(fp);
+        exit(1);
+    }
+    rewind(fp);
+
+    for(i = 0; i < count; i++) {
+        if(fscanf(fp, "%s %s %s %f", moveName, typeName, categoryName, &power) != 4) {
+            printf("!!ERROR!! can't read moves.txt\n");
+            fclose(fp);
+            exit(1);
+        }
+        strcpy((*Moves)[i].name, moveName);
+        (*Moves)[i].power = power;
+        for(j = 0; j < 18; j++) {
+            if (strcmp(Types[j].name, typeName) == 0) {
+                (*Moves)[i].type = Types[j];
+                break;
+            }
+        }
+        if(strcmp(categoryName, "Physical") == 0) {
+            (*Moves)[i].category = PHYSICAL;
+            (*Moves)[i].range = 2;
+        }else{
+            (*Moves)[i].category = SPECIAL;
+            (*Moves)[i].range = 4;
+        }
+    }
+    *moveCount = count;
     fclose(fp);
 }
 //4-----------------------------------------------------Pokemon initialize
