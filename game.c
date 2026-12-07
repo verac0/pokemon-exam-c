@@ -5,7 +5,7 @@
 
 //2------------------------------------------------Types initialize 
 void initializeTypes(Type Types[18]){
-    File *fp = fopen("types.txt","r");
+    FILE *fp = fopen("types.txt","r");
     int i,j;
     if (fp == NULL){
         printf("!!ERROR!! Can't open types.txt\n");
