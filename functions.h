@@ -1,6 +1,8 @@
 #ifdef FUNCTIONS_H
 #define FUNCTIONS_H
+#define round playRound
 #include "structs.h"
+
 
 void initializeTypes(Type types[18]);
 void initializeMoves(Move **Moves,int *moveCount,Type types[18]);
@@ -9,5 +11,8 @@ void initialize(Type Types[18], Move **Moves, Pokemon **Pokemons, Player *p1, Pl
 
 int calculateDistance(Position pos1 ,Position pos2);
 void printBoard(Player p1, Player p2);
-
+void applyDamage();
+void round();
+void game();
+void freeMemory();
 #endif
