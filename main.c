@@ -8,5 +8,5 @@ int main(void){
     Pokemon *Pokemons=NULL;
     int pokemonCount;
     Player Player1, Player2;
-    initialize(Types, &Moves,&moveCount,&Pokemons,&pokemonCount,&Player1,&Player2);
+    initialize(Types, &Moves,&moveCount,&Pokemons,&pokemonCount,&p1,&p2);
 }
