@@ -3,7 +3,7 @@
 #include <string.h>
 #include "functions.h"
 
-//2------------------------------------------------Types initialize 
+//2------------------------------------------------Initialize Types
 void initializeTypes(Type Types[18]){
     FILE *fp = fopen("types.txt","r");
     int i,j;
@@ -23,7 +23,7 @@ void initializeTypes(Type Types[18]){
     }
     fclose(fp);
 }
-//3----------------------------------------------------Moves initialize
+//3----------------------------------------------------Inıtialize Moves
 void initializeMoves(Move **Moves,int *moveCount,Type Types[18]){
     FILE *fp=fopen("moves.txt","r");
     if (fp == NULL){
@@ -85,7 +85,7 @@ void initializePokemon(Pokemon **Pokemons,int *pokemonCount,Type Types[18],Move 
     }
     fclose(fp);
 }
-//5-----------------------------------------------------Inıtialize
+//5-----------------------------------------------------Initialize
 void initialize(Type Types[18],Move **Moves,int *moveCount,Pokemon **Pokemons,int *pokemonCount,Player *Player1,Player *Player2){
     srand(time(NULL));
     initializeTypes(Types);
@@ -113,7 +113,7 @@ int calculateDistance(Position pos1, Position pos2){
     }
     return dx+dy;
 }
-//6-------------------------------------------------Game board
+//6-------------------------------------------------Print Board
 void printBoard(const Player *p1, const Player *p2) {
     char board[10][10];
     const Pokemon *pokemon1;
