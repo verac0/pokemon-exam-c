@@ -199,12 +199,16 @@ void printBoard(const Player *p1, const Player *p2) {
     printf("2: %s HP: %d/%d Position:(%d,%d)\n", pokemon2->name, pokemon2->currentHP, pokemon2->maxHP, p2->position.x, p2->position.y);
     printf("Distance: %d\n\n", calculateDistance(p1->position, p2->position));
 }
+//7-----------------------------------------------------------Round
+void round(){
+    
+}
 /*
 1- Struct definitions---------------done
 2- initializeTypes--------------done
 3- initializeMoves (with dynamic allocation)--------tekrar kontrol
 4- initializePokemons (with dynamic allocation-------tekrar kontrol
-5- initialize------
+5- initialize------ekrar kontrol
 6- printBoard and calculateDistance---------------done?tekrar kontrol et 
 7- round and applyDamage-------------
 8- game with the battle history------------
