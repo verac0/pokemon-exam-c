@@ -13,11 +13,12 @@ void initializeTypes(Type Types[18]){
     }
     for (i =0; i <18; i++){
         if(fscanf(fp, "%s",Types[i].name)!=1){
-            break;
+            exit(1);
         }
         for (j = 0; j < 18; j++){
             strcpy(Types[i].effects[j].atkName, Types[i].name);
             fscanf(fp, "%s %lf", Types[i].effects[j].defName, &Types[i].effects[j].multiplier);
+            exit(1);
         }
     }
     fclose(fp);
@@ -69,14 +70,16 @@ void initializeMoves(Move **Moves,int *moveCount,Type Types[18]){
     *moveCount = count;
     fclose(fp);
 }
-//4-----------------------------------------------------Pokemon initialize
+//4-----------------------------------------------------Inıtialise Pokemon
 void initializePokemon(Pokemon **Pokemons,int *pokemonCount,Type Types[18],Move Moves[],int moveCount){
     FILE *fp=fopen("pokemon.txt","r");
-    char pokemonName[40];
-    char type1Name[20];
-    char type2Name[20];
+    char pokemonName[40], type1Name[20], type2Name[20];
     int hp,atk,def,spAtk,spDef,speed;
     int count=0;
+    if (fp ==NULL){
+        printf("!!EROOR!1\n");
+        exit(1);
+    }
     while (fscanf(fp, "%s %s %s %d %d%d %d %d %d", pokemonName, type1Name, type2Name, &hp, &atk, &def, &spAtk, &spDef, &speed) == 9){
         count++;
     }
