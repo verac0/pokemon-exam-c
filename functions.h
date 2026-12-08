@@ -7,7 +7,7 @@
 void initializeTypes(Type types[18]);
 void initializeMoves(Move **Moves,int *moveCount,Type types[18]);
 void initializePokemons(Pokemon **Pokemons,int *pokemonCount,Type types[18],Move *Moves,int moveCount);
-void initialize(Type Types[18], Move **Moves, Pokemon **Pokemons, Player *p1, Player *p2);
+void initialize(Type Types[18], Move **Moves,Pokemon **Pokemons,int *moveCount,int *pokemonCount, Player *p1, Player *p2);
 
 int calculateDistance(Position pos1 ,Position pos2);
 void printBoard(Player p1, Player p2);
