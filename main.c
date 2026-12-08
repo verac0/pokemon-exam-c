@@ -7,7 +7,6 @@ int main(void){
     int moveCount=0;
     Pokemon *Pokemons=NULL;
     int pokemonCount;
-    Player Player1;
-    Player Player2;
+    Player Player1, Player2;
     initialize(Types, &Moves,&moveCount,&Pokemons,&pokemonCount,&Player1,&Player2);
 }
