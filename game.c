@@ -26,10 +26,7 @@ void initializeTypes(Type Types[18]){
 //3----------------------------------------------------Inıtialize Moves
 void initializeMoves(Move **Moves,int *moveCount,Type Types[18]){
     FILE *fp=fopen("moves.txt","r");
-    if (fp == NULL){
-        printf("!!ERROR!! Can't open moves.txt\n");
-        exit(1);
-    }
+    
     int i,j;
     char moveName[40], typeName[20], categoryName[20];
     float power;
@@ -38,19 +35,9 @@ void initializeMoves(Move **Moves,int *moveCount,Type Types[18]){
         count++;
     }
     *Moves =(Move*)malloc(count * sizeof(Move));
-    if(*Moves == NULL) {
-        printf("!!ERROR!! memory allocation\n");
-        fclose(fp);
-        exit(1);
-    }
     rewind(fp);
 
     for(i = 0; i < count; i++) {
-        if(fscanf(fp, "%s %s %s %f", moveName, typeName, categoryName, &power) != 4) {
-            printf("!!ERROR!! can't read moves.txt\n");
-            fclose(fp);
-            exit(1);
-        }
         strcpy((*Moves)[i].name, moveName);
         (*Moves)[i].power = power;
         for(j = 0; j < 18; j++) {
@@ -80,9 +67,51 @@ void initializePokemon(Pokemon **Pokemons,int *pokemonCount,Type Types[18],Move 
         printf("!!EROOR!1\n");
         exit(1);
     }
-    while (fscanf(fp, "%s %s %s %d %d%d %d %d %d", pokemonName, type1Name, type2Name, &hp, &atk, &def, &spAtk, &spDef, &speed) == 9){
+    while (fscanf(fp, "%s %s %s %d %d %d %d %d %d", pokemonName, type1Name, type2Name, &hp, &atk, &def, &spAtk, &spDef, &speed) == 9){
         count++;
     }
+    strcpy(noneType.name, "None");
+    for (j = 0; j < 19; j++) {
+        strcpy(noneType.effects[j].atkName, "None");
+        if (j < 18) {
+            strcpy(noneType.effects[j].defName, Types[j].name);
+        } else {
+            strcpy(noneType.effects[j].defName, "None");
+        }
+        noneType.effects[j].multiplier = 1.0f;
+    }
+    rewind(fp);
+    strcpy((*Pokemons)[i].name, name);
+        (*Pokemons)[i].types[0] = findType(Types, type1);
+
+        if (strcmp(type2, "-") == 0) {
+            (*Pokemons)[i].types[1] = noneType;
+        } else {
+            (*Pokemons)[i].types[1] = findType(Types, type2);
+        }
+        (*Pokemons)[i].maxHP = hp;
+        (*Pokemons)[i].currentHP = hp;
+        (*Pokemons)[i].attack = atk;
+        (*Pokemons)[i].defense = def;
+        (*Pokemons)[i].spAtk = spAtk;
+        (*Pokemons)[i].spDef = spDef;
+        (*Pokemons)[i].speed = speed;
+    //___________4 farklı rastgele hareket seçimi_____
+        for (j = 0; j < 4; j++) {
+            do {
+                isDuplicate = 0;
+                randomIndex = rand() % moveCount;
+                for (k = 0; k < j; k++) {
+                    if (usedMoves[k] == randomIndex) {
+                        isDuplicate = 1;
+                    }
+                }
+            } while (isDuplicate == 1);
+            usedMoves[j] = randomIndex;
+            (*Pokemons)[i].moves[j] = Moves[randomIndex];
+        }
+    }
+    *pokemonCount = count;
     fclose(fp);
 }
 //5-----------------------------------------------------Initialize
