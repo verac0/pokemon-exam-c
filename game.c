@@ -115,7 +115,7 @@ void initializePokemon(Pokemon **Pokemons,int *pokemonCount,Type Types[18],Move 
     fclose(fp);
 }
 //5-----------------------------------------------------Initialize
-void initialize(Type Types[18],Move **Moves,int *moveCount,Pokemon **Pokemons,int *pokemonCount,Player *Player1,Player *Player2){
+void initialize(Type Types[18],Move **Moves,int *moveCount,Pokemon **Pokemons,int *pokemonCount,Player *p1,Player *p2){
     srand(time(NULL));
     initializeTypes(Types);
     initializeMoves(Moves,moveCount,Types);
