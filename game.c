@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "functions.h"
+#include <time.h>
 
 //2------------------------------------------------Initialize Types
 void initializeTypes(Type Types[18]){
@@ -63,10 +64,6 @@ void initializePokemon(Pokemon **Pokemons,int *pokemonCount,Type Types[18],Move 
     char pokemonName[40], type1Name[20], type2Name[20];
     int hp,atk,def,spAtk,spDef,speed;
     int count=0;
-    if (fp ==NULL){
-        printf("!!EROOR!1\n");
-        exit(1);
-    }
     while (fscanf(fp, "%s %s %s %d %d %d %d %d %d", pokemonName, type1Name, type2Name, &hp, &atk, &def, &spAtk, &spDef, &speed) == 9){
         count++;
     }
@@ -114,15 +111,42 @@ void initializePokemon(Pokemon **Pokemons,int *pokemonCount,Type Types[18],Move 
     *pokemonCount = count;
     fclose(fp);
 }
-//5-----------------------------------------------------Initialize
+//5------------------------------------------------------------Initialize
 void initialize(Type Types[18],Move **Moves,int *moveCount,Pokemon **Pokemons,int *pokemonCount,Player *p1,Player *p2){
+    int used1[6],used2[6];
     srand(time(NULL));
     initializeTypes(Types);
     initializeMoves(Moves,moveCount,Types);
     initializePokemon(Pokemons,pokemonCount,Types,*Moves,*moveCount);
-
+    int i,k,randIndex, isDuplicate ;
     strcpy(p1->name,"Player 1");
-    strcpy(p1->name,"Player 1");
+    for (i = 0; i < 6; i++) {
+        do {
+            isDuplicate = 0;
+            randIndex = rand() % (*pokemonCount);
+            for (k = 0; k < i; k++) {
+                if (used1[k] == randIndex) {
+                    isDuplicate = 1;
+                }
+            }
+        } while (isDuplicate == 1);
+        used1[i] = randIndex;
+        p1->Pokemons[i] =(*Pokemons)[randIndex];
+    }
+    strcpy(p2->name,"Player 2");
+    for (i = 0; i < 6; i++) {
+        do {
+            isDuplicate = 0;
+            randIndex = rand() % (*pokemonCount);
+            for (k = 0; k < i; k++) {
+                if (used2[k] == randIndex) {
+                    isDuplicate = 1;
+                }
+            }
+        } while (isDuplicate == 1);
+        used2[i] = randIndex;
+        p2->Pokemons[i] =(*Pokemons)[randIndex];
+    
     //_______start point
     p1->position.x=0;
     p1->position.y=4;
@@ -130,7 +154,7 @@ void initialize(Type Types[18],Move **Moves,int *moveCount,Pokemon **Pokemons,in
     p2->position.y=4;
 
 }
-//6-------------------------------------------------Calculate distance
+//6-----------------------------------------------------Calculate distance
 int calculateDistance(Position pos1, Position pos2){
     int dx = pos1.x -pos2.x;
     int dy = pos1.y - pos2.y;
@@ -142,7 +166,7 @@ int calculateDistance(Position pos1, Position pos2){
     }
     return dx+dy;
 }
-//6-------------------------------------------------Print Board
+//6--------------------------------------------------------Print Board
 void printBoard(const Player *p1, const Player *p2) {
     char board[10][10];
     const Pokemon *pokemon1;
