@@ -203,6 +203,14 @@ void printBoard(const Player *p1, const Player *p2) {
 void round(){
     
 }
+//------------------------------------------------------------Apply Damage
+void applyDamage(){
+    
+}
+//-----------------------------------------------------------Game
+void game(){
+    
+}
 /*
 1- Struct definitions---------------done
 2- initializeTypes--------------done
