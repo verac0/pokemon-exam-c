@@ -8,10 +8,6 @@
 void initializeTypes(Type Types[18]){
     FILE *fp = fopen("types.txt","r");
     int i,j;
-    if (fp == NULL){
-        printf("!!ERROR!! Can't open types.txt\n");
-        exit(1);
-    }
     for (i =0; i <18; i++){
         if(fscanf(fp, "%s",Types[i].name)!=1){
             exit(1);
@@ -27,7 +23,6 @@ void initializeTypes(Type Types[18]){
 //3----------------------------------------------------Inıtialize Moves
 void initializeMoves(Move **Moves,int *moveCount,Type Types[18]){
     FILE *fp=fopen("moves.txt","r");
-    
     int i,j;
     char moveName[40], typeName[20], categoryName[20];
     float power;
@@ -80,7 +75,6 @@ void initializePokemon(Pokemon **Pokemons,int *pokemonCount,Type Types[18],Move 
     rewind(fp);
     strcpy((*Pokemons)[i].name, name);
         (*Pokemons)[i].types[0] = findType(Types, type1);
-
         if (strcmp(type2, "-") == 0) {
             (*Pokemons)[i].types[1] = noneType;
         } else {
@@ -152,7 +146,6 @@ void initialize(Type Types[18],Move **Moves,int *moveCount,Pokemon **Pokemons,in
     p1->position.y=4;
     p2->position.x=9;   
     p2->position.y=4;
-
 }
 //6-----------------------------------------------------Calculate distance
 int calculateDistance(Position pos1, Position pos2){
@@ -199,12 +192,23 @@ void printBoard(const Player *p1, const Player *p2) {
     printf("2: %s HP: %d/%d Position:(%d,%d)\n", pokemon2->name, pokemon2->currentHP, pokemon2->maxHP, p2->position.x, p2->position.y);
     printf("Distance: %d\n\n", calculateDistance(p1->position, p2->position));
 }
+//7------------------------------------------------------------Apply Damage
+void applyDamage(Player *attaker,Pokemon *defender,int moveIndex,char text[120]){
+    Pokemon *atkPk = &attacker->Pokemon[attacker->currentIndex];
+    Pokemon *defPk = &defender->Pokemon[defender->currentIndex];
+    Move selectedMove= atkPk->moves[moveIndex];
+    int i,j,finDamage;
+    int distance = calculateDistance(attacker->position,defender->position);
+    float atkStat, defStat,damage,stab;
+    if (distance >selectedMove.range) {
+        printf("%s out of range! (distance: %d,range: %d)\n", selectedMove.name, distance, selectedMove.range);
+        sprintf(text, "%s used %s (missed)", atkPk->name, selectedMove.name);
+        return;
+    }
+
+}
 //7-----------------------------------------------------------Round
 void round(){
-    
-}
-//------------------------------------------------------------Apply Damage
-void applyDamage(){
     
 }
 //-----------------------------------------------------------Game
@@ -223,3 +227,4 @@ void game(){
 9- freeMemory and memory leak fixes---------
 F- Scanned report------------
 */
+s
