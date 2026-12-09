@@ -147,7 +147,7 @@ void initialize(Type Types[18],Move **Moves,int *moveCount,Pokemon **Pokemons,in
     p2->position.x=9;   
     p2->position.y=4;
 }
-//6-----------------------------------------------------Calculate distance
+//6-------------------------------------------------------Calculate distance
 int calculateDistance(Position pos1, Position pos2){
     int dx = pos1.x -pos2.x;
     int dy = pos1.y - pos2.y;
@@ -159,7 +159,7 @@ int calculateDistance(Position pos1, Position pos2){
     }
     return dx+dy;
 }
-//6--------------------------------------------------------Print Board
+//6-----------------------------------------------------------Print Board
 void printBoard(const Player *p1, const Player *p2) {
     char board[10][10];
     const Pokemon *pokemon1;
@@ -194,24 +194,52 @@ void printBoard(const Player *p1, const Player *p2) {
 }
 //7------------------------------------------------------------Apply Damage
 void applyDamage(Player *attaker,Pokemon *defender,int moveIndex,char text[120]){
-    Pokemon *atkPk = &attacker->Pokemon[attacker->currentIndex];
-    Pokemon *defPk = &defender->Pokemon[defender->currentIndex];
+    Pokemon *atkPk= &attacker->Pokemon[attacker->currentIndex];
+    Pokemon *defPk= &defender->Pokemon[defender->currentIndex];
     Move selectedMove= atkPk->moves[moveIndex];
     int i,j,finDamage;
     int distance = calculateDistance(attacker->position,defender->position);
     float atkStat, defStat,damage,stab;
-    if (distance >selectedMove.range) {
-        printf("%s out of range! (distance: %d,range: %d)\n", selectedMove.name, distance, selectedMove.range);
-        sprintf(text, "%s used %s (missed)", atkPk->name, selectedMove.name);
+    if (distance >selectedMove.range) {//___________looks at the range
+        printf("%s out of range! (distance: %d, range: %d)\n", selectedMove.name, distance, selectedMove.range);
+        sprintf(text, "%s used %s and missed", atkPk->name, selectedMove.name);
         return;
     }
-
+    if (selectedMove.category == PHYSICAL) {
+        atkStat = (float)atkPk->attack;
+        defStat = (float)defPk->defense;
+    } else {
+        atkStat = (float)atkPk->spAtk;
+        defStat = (float)defPk->spDef;
+    }
+    damage=selectedMove.power * (atkStat/defStat);
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 19; j++) {
+            if (strcmp(selectedMove.type.effects[j].defName, defPk->types[i].name) == 0) {
+                damage = damage * selectedMove.type.effects[j].multiplier;
+                break;
+            }
+        }
+    }//____________stab___(Same type attack bonus)
+    if (strcmp(selectedMove.type.name, atkPk->types[0].name) == 0 ||strcmp(selectedMove.type.name, atkPk->types[1].name) == 0) {
+        stab = 1.5f;
+    } else {
+        stab = 1.0f;
+    }
+    damage=damage * stab;
+    finDamage=(int)damage;
+    defPk->currentHP = defPk->currentHP - finDamage;
+    if (defPk->currentHP < 0) {
+        defPk->currentHP = 0;
+    }
+    printf("%s used %s! %s took %d damage.\n", atkPk->name, selectedMove.name, defPk->name, finDamage);
+    sprintf(text, "%s used %s (%d damage)", atkPk->name, selectedMove.name, finDamage);
 }
-//7-----------------------------------------------------------Round
+//7----------------------------------------------------------------Round
 void round(){
     
 }
-//-----------------------------------------------------------Game
+//------------------------------------------------------------------Game
 void game(){
     
 }
