@@ -87,20 +87,19 @@ void initializePokemon(Pokemon **Pokemons,int *pokemonCount,Type Types[18],Move 
         (*Pokemons)[i].spAtk = spAtk;
         (*Pokemons)[i].spDef = spDef;
         (*Pokemons)[i].speed = speed;
-    //___________4 farklı rastgele hareket seçimi_____
-        for (j = 0; j < 4; j++) {
-            do {
-                isDuplicate = 0;
-                randomIndex = rand() % moveCount;
-                for (k = 0; k < j; k++) {
-                    if (usedMoves[k] == randomIndex) {
-                        isDuplicate = 1;
-                    }
+    //___________4 farklı rastgele hareket seçimi
+    for (j = 0; j < 4; j++) {
+        do {
+            isDuplicate = 0;
+            randomIndex = rand() % moveCount;
+            for (k = 0; k < j; k++) {
+                if (usedMoves[k] == randomIndex) {
+                    isDuplicate = 1;
                 }
-            } while (isDuplicate == 1);
-            usedMoves[j] = randomIndex;
-            (*Pokemons)[i].moves[j] = Moves[randomIndex];
-        }
+            }
+        } while (isDuplicate == 1);
+        usedMoves[j] = randomIndex;
+        (*Pokemons)[i].moves[j] = Moves[randomIndex];
     }
     *pokemonCount = count;
     fclose(fp);
