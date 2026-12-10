@@ -1,7 +1,8 @@
 #ifdef FUNCTIONS_H
 #define FUNCTIONS_H
-#define round playRound
 #include "structs.h"
+#define round playRound
+
 
 void findType(Type Types[18], char name[40]);
 void hasAlivePokemon(Player *p);
