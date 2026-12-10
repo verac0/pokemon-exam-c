@@ -76,11 +76,20 @@ void initializeMoves(Move **Moves,int *moveCount,Type Types[18]){
 //4-----------------------------------------------------Inıtialise Pokemon
 void initializePokemon(Pokemon **Pokemons,int *pokemonCount,Type Types[18],Move Moves[],int moveCount){
     FILE *fp=fopen("pokemon.txt","r");
-    char pokemonName[40], type1Name[20], type2Name[20];
-    int hp,atk,def,spAtk,spDef,speed;
+    char pokemonName[40], type1Name[20], type2Name[20], usedMoved[4];
+    int hp,atk,def,spAtk,spDef,speed, i,j,k, randomIndex,isDuplicate;
+    Type noneType;
     int count=0;
+    if(fp == NULL){
+        exit(1);
+    }
     while (fscanf(fp, "%s %s %s %d %d %d %d %d %d", pokemonName, type1Name, type2Name, &hp, &atk, &def, &spAtk, &spDef, &speed) == 9){
         count++;
+    }
+    *Pokemons=(Pokemon *)malloc(count * sizeof(Pokemon));
+    if(*Pokemons == NULL){
+        fclose(fp);
+        exit(1);
     }
     strcpy(noneType.name, "None");
     for (j = 0; j < 19; j++) {
