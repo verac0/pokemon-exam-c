@@ -14,5 +14,5 @@ void printBoard(Player p1, Player p2);
 void applyDamage(Player *attacker, Player *defender, int moveIndex, char text[120]);
 void round();
 void game();
-void freeMemory();
+void freeMemory(Move **Moves, Pokemon **Pokemons);
 #endif
