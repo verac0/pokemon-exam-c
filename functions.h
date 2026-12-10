@@ -3,7 +3,6 @@
 #define round playRound
 #include "structs.h"
 
-
 void findType(Type Types[18], char name[40]);
 void hasAlivePokemon(Player *p);
 void initializeTypes(Type types[18]);
