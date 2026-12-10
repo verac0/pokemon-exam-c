@@ -8,7 +8,7 @@ Type findType(Type Types[18], char name[40]){
     int i;
     for (i = 0; i < 18; i++){
         if (strcmp(Types[i].name, name)==0){
-            return Types[i];
+            return Types[0];
         }
     }
 }
@@ -33,6 +33,7 @@ void initializeTypes(Type Types[18]){
         for (j = 0; j < 18; j++){
             strcpy(Types[i].effects[j].atkName, Types[i].name);
             fscanf(fp, "%s %f", Types[i].effects[j].defName, &Types[i].effects[j].multiplier);
+            fclose(fp);
             exit(1);
         }
     }
@@ -52,6 +53,7 @@ void initializeMoves(Move **Moves,int *moveCount,Type Types[18]){
     rewind(fp);
 
     for(i = 0; i < count; i++) {
+        fscanf(fp,"%s %s %s %f",moveName,typeName,categoryName,&power);
         strcpy((*Moves)[i].name, moveName);
         (*Moves)[i].power = power;
         for(j = 0; j < 18; j++) {
