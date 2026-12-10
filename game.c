@@ -4,15 +4,15 @@
 #include "functions.h"
 #include <time.h>
 
-Type findType(Type Types[18], char name[40]) {
+Type findType(Type Types[18], char name[40]){
     int i;
-    for (i = 0; i < 18; i++) {
-        if (strcmp(Types[i].name, name) == 0) {
+    for (i = 0; i < 18; i++){
+        if (strcmp(Types[i].name, name)==0){
             return Types[i];
         }
     }
 }
-int hasAlivePokemon(Player *p) {
+int hasAlivePokemon(Player *p){
     int i;
     for (i = 0; i < 6; i++) {
         if (p->Pokemons[i].currentHP > 0) {
@@ -27,11 +27,12 @@ void initializeTypes(Type Types[18]){
     int i,j;
     for (i =0; i <18; i++){
         if(fscanf(fp, "%s",Types[i].name)!=1){
+            fclose(fp);
             exit(1);
         }
         for (j = 0; j < 18; j++){
             strcpy(Types[i].effects[j].atkName, Types[i].name);
-            fscanf(fp, "%s %lf", Types[i].effects[j].defName, &Types[i].effects[j].multiplier);
+            fscanf(fp, "%s %f", Types[i].effects[j].defName, &Types[i].effects[j].multiplier);
             exit(1);
         }
     }
@@ -276,7 +277,7 @@ void round(Player *p1,Player *p2 ,int roundNumber,RoundLog *log){
         printf("\n%s (%s)", players[i]->name, players[i]->Pokemons[players[i]->currentIndex].name);
         if (action[i]== 1) {//atk
             for (j = 0; j< 4; j++) {
-                printf("%d - %s (range %d)\n", j ,players[i]->Pokemons[players[i]->currentIndex].moves[j].name,players[i]->Pokemons[players[i]->currentIndex].moves[j].range);
+                printf("%d - %s (range %d)\n", j+1,players[i]->Pokemons[players[i]->currentIndex].moves[j].name,players[i]->Pokemons[players[i]->currentIndex].moves[j].range);
             }
             do {
                 printf("Select a move: ");
@@ -288,7 +289,7 @@ void round(Player *p1,Player *p2 ,int roundNumber,RoundLog *log){
         }else if (action[i] == 2) {//swich
             for (j = 0; j < 6; j++) {
                 if (players[i]->Pokemons[j].currentHP > 0) {
-                    printf("%d - %s\n", j , players[i]->Pokemons[j].name);
+                    printf("%d - %s\n", j+1 , players[i]->Pokemons[j].name);
                 }
             }
             do {
@@ -369,12 +370,16 @@ void game(Player *p1,Player *p2){
     RoundLog *history=NULL;
     RoundLog *temp;
     int roundCount=0, i;
-    while(hasAlivePokemon(p1) && hasAlivePokemon(p2{
+    while(hasAlivePokemon(p1) && hasAlivePokemon(p2)){
         temp=(RoundLog *)realloc(history, (roundCount + 1) * sizeof(RoundLog));
+        if (temp == NULL){
+            free(history);
+            exit(1);
+        }
         history=temp;
-        round(p1, p2, &history[roundCount], roundCount + 1);
+        round(p1, p2,roundCount + 1,&history[roundCount]);
         roundCount++;
-
+    }
     if (hasAlivePokemon(p1)) {
         printf("\nWinner: %s!\n", p1->name);
     } else {
