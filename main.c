@@ -4,7 +4,7 @@
 
 int main(void){
     srand(time(NULL));
-    Tyep Types[18];
+    Type Types[18];
     Move *Moves =NULL;
     int moveCount=0;
     Pokemon *Pokemons=NULL;
