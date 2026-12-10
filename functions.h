@@ -11,7 +11,7 @@ void initialize(Type Types[18], Move **Moves,Pokemon **Pokemons,int *moveCount,i
 
 int calculateDistance(Position pos1 ,Position pos2);
 void printBoard(Player p1, Player p2);
-void applyDamage();
+void applyDamage(Player *attacker, Player *defender, int moveIndex, char text[120]);
 void round();
 void game();
 void freeMemory();
