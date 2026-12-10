@@ -385,7 +385,7 @@ void game(Player *p1,Player *p2){
     } else {
         printf("\nWinner: %s!\n", p2->name);
     }
-    printf("\n--- Battle History ---\n");
+    printf("\n___________________Battle History___________\n");
     for (i = 0; i < roundCount; i++) {
         printf("Round %d: %s\n", history[i].roundNumber, history[i].summary);
     }
