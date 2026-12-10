@@ -159,7 +159,9 @@ void initialize(Type Types[18],Move **Moves,int *moveCount,Pokemon **Pokemons,in
         } while (isDuplicate == 1);
         used2[i] = randIndex;
         p2->Pokemons[i] =(*Pokemons)[randIndex];
-    
+    }
+    p1->currentIndex =0;
+    p2->currentIndex =0;
     //_______start point
     p1->position.x=0;
     p1->position.y=4;
@@ -213,8 +215,8 @@ void printBoard(const Player *p1, const Player *p2) {
 }
 //7------------------------------------------------------------Apply Damage
 void applyDamage(Player *attacker,Pokemon *defender,int moveIndex,char text[120]){
-    Pokemon *atkPk= &attacker->Pokemon[attacker->currentIndex];
-    Pokemon *defPk= &defender->Pokemon[defender->currentIndex];
+    Pokemon *atkPk= &attacker->Pokemons[attacker->currentIndex];
+    Pokemon *defPk= &defender->Pokemons[defender->currentIndex];
     Move selectedMove= atkPk->moves[moveIndex];
     int i,j,finDamage;
     int distance = calculateDistance(attacker->position,defender->position);
@@ -319,11 +321,11 @@ void round(Player *p1,Player *p2 ,int roundNumber,RoundLog *log){
     }
     for(i=0; i <2 ;i++){//pokemon swich
         if(action[i]==2){
-            sprintf(part[i],"%s swiched to %s",players[1]->Pokemons[players[i]->currentIndex].name,players[1]->Pokemons[detail[i]].name);
+            sprintf(part[i],"%s swiched to %s",players[i]->Pokemons[players[i]->currentIndex].name,players[i]->Pokemons[detail[i]].name);
             players[i]->currentIndex  = detail[i];        
         }
     }
-    if(p1->Pokemon[p1->currentIndex].speed >= p2->Pokemon[p1->currentIndex].speed){
+    if(p1->Pokemons[p1->currentIndex].speed >= p2->Pokemon[p2->currentIndex].speed){
         order[0]=0;
         order[1]=1;
     }else{
@@ -401,16 +403,3 @@ void freeMemory(Move **Moves, Pokemon **Pokemons) {
     *Moves = NULL;
     *Pokemons = NULL;
 }
-
-/*
-1- Struct definitions---------------done
-2- initializeTypes--------------done
-3- initializeMoves (with dynamic allocation)--------done
-4- initializePokemons (with dynamic allocation-------done
-5- initialize------ekrar kontrol
-6- printBoard and calculateDistance---------------done
-7- round and applyDamage-------------done
-8- game with the battle history------------done
-9- freeMemory and memory leak fixes---------..
-F- Scanned report------------
-*/
