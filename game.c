@@ -192,7 +192,7 @@ void printBoard(const Player *p1, const Player *p2) {
     printf("Distance: %d\n\n", calculateDistance(p1->position, p2->position));
 }
 //7------------------------------------------------------------Apply Damage
-void applyDamage(Player *attaker,Pokemon *defender,int moveIndex,char text[120]){
+void applyDamage(Player *attacker,Pokemon *defender,int moveIndex,char text[120]){
     Pokemon *atkPk= &attacker->Pokemon[attacker->currentIndex];
     Pokemon *defPk= &defender->Pokemon[defender->currentIndex];
     Move selectedMove= atkPk->moves[moveIndex];
