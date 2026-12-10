@@ -1,8 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "functions.h"
 #include <time.h>
+#include "functions.h"
+#include "structs.h"
 
 Type findType(Type Types[18], char name[40]){
     int i;
