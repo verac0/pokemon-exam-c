@@ -235,7 +235,77 @@ void applyDamage(Player *attacker,Pokemon *defender,int moveIndex,char text[120]
     sprintf(text, "%s used %s (%d damage)", atkPk->name, selectedMove.name, finDamage);
 }
 //7----------------------------------------------------------------Round
-void round(){
+void round(Player *p1,Player *p2 ,int roundNumber,RoundLog *log){
+    int order[2];
+    int i, j, k, turn,enemy, nextPokeIdx,dist, valid;
+    int fainted[2]={0, 0} ,action[2]={0, 0} ,detail[2]={0, 0};
+    char part[2][120];
+    Position target[2] = {{0, 0}, {0, 0}};
+    Player *players[2] = {p1, p2};
+    part[0][0] = '\0';
+    part[1][0] = '\0';
+    printf("_____________Round %d__________________\n", roundNumber);
+    printBoard(p1,p2);
+    for (i = 0; i < 2; i++) {
+        do {
+            printf("%s:\n1 - Attack\n2 - Change Pokemon\n3 - Move\nChoice: ", players[i]->name);
+            if (scanf("%d",&action[i]) != 1) {
+                exit(1);
+            }
+        } while (action[i] < 1 || action[i] > 3);
+    }
+    for(i= 0;i<2; i++){
+        enemy = 1-i;
+        printf("\n%s (%s)", players[i]->name, players[i]->Pokemons[players[i]->currentIndex].name);
+        if (action[i]== 1) {//atk
+            for (j = 0; j< 4; j++) {
+                printf("%d - %s (range %d)\n", j ,players[i]->Pokemons[players[i]->currentIndex].moves[j].name,players[i]->Pokemons[players[i]->currentIndex].moves[j].range);
+            }
+            do {
+                printf("Select a move: ");
+                if (scanf("%d", &detail[i]) !=1) {
+                    exit(1);
+                }
+            } while (detail[i] <1 || detail[i] >4);
+            detail[i]--;
+        }else if (action[i] == 2) {//swich
+            for (j = 0; j < 6; j++) {
+                if (players[i]->Pokemons[j].currentHP > 0) {
+                    printf("%d - %s\n", j , players[i]->Pokemons[j].name);
+                }
+            }
+            do {
+                printf("Select a Pokemon to switch: ");
+                if (scanf("%d", &detail[i]) != 1) {
+                    exit(1);
+                }
+            } while (detail[i] < 1 || detail[i] > 6 || players[i]->Pokemons[detail[i] - 1].currentHP <= 0);
+            detail[i]--;
+        } else {//move
+            valid = 0;
+            while (valid == 0) {
+                printf("Enter target coordinate x(left-right)and y(up-down): ");
+                if (scanf("%d %d", &target[i].x, &target[i].y) != 2) {
+                    exit(1);
+                }
+                dist = calculateDistance(players[i]->position, target[i]);
+                if (target[i].x >= 0 && target[i].x <= 9 && target[i].y >= 0 && target[i].y <= 9 &&!(target[i].x == players[enemy]->position.x && target[i].y == players[enemy]->position.y) &&dist >= 1 && dist <= 3) {
+                    valid = 1;
+                } else {
+                    printf("Try another coordinate \n");
+                }
+            }
+        }
+    }
+    for(i=0; i <2 ;i++){//pokemon swich
+        if(action[i]==2){
+            sprintf(part[i],"%s swiched to %s",players[1]->Pokemons[players[i]->currentIndex].name,players[1]->Pokemons[detail[i]].name);
+            players[i]->currentIndex  = detail[i];        
+        }
+    }
+    
+
+    
     
 }
 //------------------------------------------------------------------Game
@@ -245,10 +315,10 @@ void game(){
 /*
 1- Struct definitions---------------done
 2- initializeTypes--------------done
-3- initializeMoves (with dynamic allocation)--------tekrar kontrol
-4- initializePokemons (with dynamic allocation-------tekrar kontrol
+3- initializeMoves (with dynamic allocation)--------done
+4- initializePokemons (with dynamic allocation-------done
 5- initialize------ekrar kontrol
-6- printBoard and calculateDistance---------------done?tekrar kontrol et 
+6- printBoard and calculateDistance---------------done
 7- round and applyDamage-------------
 8- game with the battle history------------
 9- freeMemory and memory leak fixes---------
