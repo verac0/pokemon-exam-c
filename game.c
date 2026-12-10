@@ -4,6 +4,23 @@
 #include "functions.h"
 #include <time.h>
 
+Type findType(Type Types[18], char name[40]) {
+    int i;
+    for (i = 0; i < 18; i++) {
+        if (strcmp(Types[i].name, name) == 0) {
+            return Types[i];
+        }
+    }
+}
+int hasAlivePokemon(Player *p) {
+    int i;
+    for (i = 0; i < 6; i++) {
+        if (p->Pokemons[i].currentHP > 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
 //2------------------------------------------------Initialize Types
 void initializeTypes(Type Types[18]){
     FILE *fp = fopen("types.txt","r");
@@ -347,10 +364,37 @@ void round(Player *p1,Player *p2 ,int roundNumber,RoundLog *log){
     log->roundNumber=roundNumber;
     sprintf(log->summary,"%s - %s",part[0],part[1]);  
 }
-//------------------------------------------------------------------Game
-void game(){
-    
+//8------------------------------------------------------------------Game
+void game(Player *p1,Player *p2){
+    RoundLog *history=NULL;
+    RoundLog *temp;
+    int roundCount=0, i;
+    while(hasAlivePokemon(p1) && hasAlivePokemon(p2{
+        temp=(RoundLog *)realloc(history, (roundCount + 1) * sizeof(RoundLog));
+        history=temp;
+        round(p1, p2, &history[roundCount], roundCount + 1);
+        roundCount++;
+
+    if (hasAlivePokemon(p1)) {
+        printf("\nWinner: %s!\n", p1->name);
+    } else {
+        printf("\nWinner: %s!\n", p2->name);
+    }
+    printf("\n--- Battle History ---\n");
+    for (i = 0; i < roundCount; i++) {
+        printf("Round %d: %s\n", history[i].roundNumber, history[i].summary);
+    }
+    free(history);
+    history = NULL;
 }
+//8------------------------------------------------------------------freeMemory
+void freeMemory(Move **Moves, Pokemon **Pokemons) {
+    free(*Moves);
+    free(*Pokemons);
+    *Moves = NULL;
+    *Pokemons = NULL;
+}
+
 /*
 1- Struct definitions---------------done
 2- initializeTypes--------------done
