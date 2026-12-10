@@ -9,14 +9,15 @@ Type findType(Type Types[18], char name[40]){
     int i;
     for (i = 0; i < 18; i++){
         if (strcmp(Types[i].name, name)==0){
-            return Types[0];
+            return Types[i];
         }
     }
+    return Types[0];
 }
 int hasAlivePokemon(Player *p){
     int i;
     for (i = 0; i < 6; i++) {
-        if (p->Pokemons[i].currentHP > 0) {
+        if (p->pokemons[i].currentHP > 0) {
             return 1;
         }
     }
@@ -26,6 +27,9 @@ int hasAlivePokemon(Player *p){
 void initializeTypes(Type Types[18]){
     FILE *fp = fopen("types.txt","r");
     int i,j;
+    if(fp == NULL){
+        exit(1);
+    }
     for (i =0; i <18; i++){
         if(fscanf(fp, "%s",Types[i].name)!=1){
             fclose(fp);
@@ -33,10 +37,14 @@ void initializeTypes(Type Types[18]){
         }
         for (j = 0; j < 18; j++){
             strcpy(Types[i].effects[j].atkName, Types[i].name);
-            fscanf(fp, "%s %f", Types[i].effects[j].defName, &Types[i].effects[j].multiplier);
-            fclose(fp);
-            exit(1);
+            if(fscanf(fp, "%s %f", Types[i].effects[j].defName, &Types[i].effects[j].multiplier) != 2){
+                fclose(fp);
+                exit(1);
+            }
         }
+        strcpy(Types[i].effects[18].atkName, Types[i].name);
+        strcpy(Types[i].effects[18].defName, "None");
+        Types[i].effects[18].multiplier = 1.0f;
     }
     fclose(fp);
 }
@@ -51,6 +59,10 @@ void initializeMoves(Move **Moves,int *moveCount,Type Types[18]){
         count++;
     }
     *Moves =(Move*)malloc(count * sizeof(Move));
+    if(*Moves == NULL){
+        fclose(fp);
+        exit(1);
+    }
     rewind(fp);
 
     for(i = 0; i < count; i++) {
@@ -77,7 +89,8 @@ void initializeMoves(Move **Moves,int *moveCount,Type Types[18]){
 //4-----------------------------------------------------Inıtialise Pokemon
 void initializePokemon(Pokemon **Pokemons,int *pokemonCount,Type Types[18],Move Moves[],int moveCount){
     FILE *fp=fopen("pokemon.txt","r");
-    char pokemonName[40], type1Name[20], type2Name[20], usedMoved[4];
+    char pokemonName[40], type1Name[40], type2Name[40];
+    int usedMoves[4];
     int hp,atk,def,spAtk,spDef,speed, i,j,k, randomIndex,isDuplicate;
     Type noneType;
     int count=0;
@@ -103,12 +116,17 @@ void initializePokemon(Pokemon **Pokemons,int *pokemonCount,Type Types[18],Move 
         noneType.effects[j].multiplier = 1.0f;
     }
     rewind(fp);
-    strcpy((*Pokemons)[i].name, name);
-        (*Pokemons)[i].types[0] = findType(Types, type1);
-        if (strcmp(type2, "-") == 0) {
+    for(i = 0; i < count; i++) {
+        if(fscanf(fp, "%s %s %s %d %d %d %d %d %d", pokemonName, type1Name, type2Name, &hp, &atk, &def, &spAtk, &spDef, &speed) != 9){
+            fclose(fp);
+            exit(1);
+        }
+        strcpy((*Pokemons)[i].name, pokemonName);
+        (*Pokemons)[i].types[0] = findType(Types, type1Name);
+        if(strcmp(type2Name, "-") == 0){
             (*Pokemons)[i].types[1] = noneType;
-        } else {
-            (*Pokemons)[i].types[1] = findType(Types, type2);
+        }else{
+            (*Pokemons)[i].types[1] = findType(Types, type2Name);
         }
         (*Pokemons)[i].maxHP = hp;
         (*Pokemons)[i].currentHP = hp;
@@ -117,19 +135,20 @@ void initializePokemon(Pokemon **Pokemons,int *pokemonCount,Type Types[18],Move 
         (*Pokemons)[i].spAtk = spAtk;
         (*Pokemons)[i].spDef = spDef;
         (*Pokemons)[i].speed = speed;
-    //___________4 farklı rastgele hareket seçimi
-    for (j = 0; j < 4; j++) {
-        do {
-            isDuplicate = 0;
-            randomIndex = rand() % moveCount;
-            for (k = 0; k < j; k++) {
-                if (usedMoves[k] == randomIndex) {
-                    isDuplicate = 1;
+        //___________4 farklı rastgele hareket seçimi
+        for (j = 0; j < 4; j++) {
+            do {
+                isDuplicate = 0;
+                randomIndex = rand() % moveCount;
+                for (k = 0; k < j; k++) {
+                    if (usedMoves[k] == randomIndex) {
+                        isDuplicate = 1;
+                    }
                 }
-            }
-        } while (isDuplicate == 1);
-        usedMoves[j] = randomIndex;
-        (*Pokemons)[i].moves[j] = Moves[randomIndex];
+            } while (isDuplicate == 1);
+            usedMoves[j] = randomIndex;
+            (*Pokemons)[i].moves[j] = Moves[randomIndex];
+        }
     }
     *pokemonCount = count;
     fclose(fp);
@@ -154,7 +173,7 @@ void initialize(Type Types[18],Move **Moves,int *moveCount,Pokemon **Pokemons,in
             }
         } while (isDuplicate == 1);
         used1[i] = randIndex;
-        p1->Pokemons[i] =(*Pokemons)[randIndex];
+        p1->pokemons[i] =(*Pokemons)[randIndex];
     }
     strcpy(p2->name,"Player 2");
     for (i = 0; i < 6; i++) {
@@ -168,15 +187,15 @@ void initialize(Type Types[18],Move **Moves,int *moveCount,Pokemon **Pokemons,in
             }
         } while (isDuplicate == 1);
         used2[i] = randIndex;
-        p2->Pokemons[i] =(*Pokemons)[randIndex];
+        p2->pokemons[i] =(*Pokemons)[randIndex];
     }
     p1->currentIndex =0;
     p2->currentIndex =0;
     //_______start point
-    p1->position.x=0;
-    p1->position.y=4;
-    p2->position.x=9;   
-    p2->position.y=4;
+    p1->positions.x=0;
+    p1->positions.y=4;
+    p2->positions.x=9;   
+    p2->positions.y=4;
 }
 //6-------------------------------------------------------Calculate distance
 int calculateDistance(Position pos1, Position pos2){
@@ -201,8 +220,8 @@ void printBoard(const Player *p1, const Player *p2) {
             board[y][x] = '.';
         }
     }
-    board[p1->position.y][p1->position.x] = '1';
-    board[p2->position.y][p2->position.x] = '2';
+    board[p1->positions.y][p1->positions.x] = '1';
+    board[p2->positions.y][p2->positions.x] = '2';
   
     printf("\n  ");
     for (x = 0; x <10;x++) {
@@ -216,20 +235,20 @@ void printBoard(const Player *p1, const Player *p2) {
         }
         printf("\n");
     }
-    pokemon1 = &p1->Pokemons[p1->currentIndex];
-    pokemon2 = &p2->Pokemons[p2->currentIndex];
+    pokemon1 = &p1->pokemons[p1->currentIndex];
+    pokemon2 = &p2->pokemons[p2->currentIndex];
 
-    printf("1: %s HP: %d/%d Position:(%d ,%d)\n", pokemon1->name, pokemon1->currentHP, pokemon1->maxHP, p1->position.x, p1->position.y);
-    printf("2: %s HP: %d/%d Position:(%d,%d)\n", pokemon2->name, pokemon2->currentHP, pokemon2->maxHP, p2->position.x, p2->position.y);
-    printf("Distance: %d\n\n", calculateDistance(p1->position, p2->position));
+    printf("1: %s HP: %d/%d Position:(%d ,%d)\n", pokemon1->name, pokemon1->currentHP, pokemon1->maxHP, p1->positions.x, p1->positions.y);
+    printf("2: %s HP: %d/%d Position:(%d,%d)\n", pokemon2->name, pokemon2->currentHP, pokemon2->maxHP, p2->positions.x, p2->positions.y);
+    printf("Distance: %d\n\n", calculateDistance(p1->positions, p2->positions));
 }
 //7------------------------------------------------------------Apply Damage
-void applyDamage(Player *attacker,Pokemon *defender,int moveIndex,char text[120]){
-    Pokemon *atkPk= &attacker->Pokemons[attacker->currentIndex];
-    Pokemon *defPk= &defender->Pokemons[defender->currentIndex];
+void applyDamage(Player *attacker,Player *defender,int moveIndex,char text[120]){
+    Pokemon *atkPk= &attacker->pokemons[attacker->currentIndex];
+    Pokemon *defPk= &defender->pokemons[defender->currentIndex];
     Move selectedMove= atkPk->moves[moveIndex];
     int i,j,finDamage;
-    int distance = calculateDistance(attacker->position,defender->position);
+    int distance = calculateDistance(attacker->positions,defender->positions);
     float atkStat, defStat,damage,stab;
     if (distance >selectedMove.range) {//___________looks at the range
         printf("%s out of range! (distance: %d, range: %d)\n", selectedMove.name, distance, selectedMove.range);
@@ -288,10 +307,10 @@ void round(Player *p1,Player *p2 ,int roundNumber,RoundLog *log){
     }
     for(i= 0;i<2; i++){
         enemy = 1-i;
-        printf("\n%s (%s)", players[i]->name, players[i]->Pokemons[players[i]->currentIndex].name);
+        printf("\n%s (%s)", players[i]->name, players[i]->pokemons[players[i]->currentIndex].name);
         if (action[i]== 1) {//atk
             for (j = 0; j< 4; j++) {
-                printf("%d - %s (range %d)\n", j+1,players[i]->Pokemons[players[i]->currentIndex].moves[j].name,players[i]->Pokemons[players[i]->currentIndex].moves[j].range);
+                printf("%d - %s (range %d)\n", j+1,players[i]->pokemons[players[i]->currentIndex].moves[j].name,players[i]->pokemons[players[i]->currentIndex].moves[j].range);
             }
             do {
                 printf("Select a move: ");
@@ -302,8 +321,8 @@ void round(Player *p1,Player *p2 ,int roundNumber,RoundLog *log){
             detail[i]--;
         }else if (action[i] == 2) {//swich
             for (j = 0; j < 6; j++) {
-                if (players[i]->Pokemons[j].currentHP > 0) {
-                    printf("%d - %s\n", j+1 , players[i]->Pokemons[j].name);
+                if (players[i]->pokemons[j].currentHP > 0) {
+                    printf("%d - %s\n", j+1 , players[i]->pokemons[j].name);
                 }
             }
             do {
@@ -311,7 +330,7 @@ void round(Player *p1,Player *p2 ,int roundNumber,RoundLog *log){
                 if (scanf("%d", &detail[i]) != 1) {
                     exit(1);
                 }
-            } while (detail[i] < 1 || detail[i] > 6 || players[i]->Pokemons[detail[i] - 1].currentHP <= 0);
+            } while (detail[i] < 1 || detail[i] > 6 || players[i]->pokemons[detail[i] - 1].currentHP <= 0);
             detail[i]--;
         } else {//move
             valid = 0;
@@ -320,8 +339,8 @@ void round(Player *p1,Player *p2 ,int roundNumber,RoundLog *log){
                 if (scanf("%d %d", &target[i].x, &target[i].y) != 2) {
                     exit(1);
                 }
-                dist = calculateDistance(players[i]->position, target[i]);
-                if (target[i].x >= 0 && target[i].x <= 9 && target[i].y >= 0 && target[i].y <= 9 &&!(target[i].x == players[enemy]->position.x && target[i].y == players[enemy]->position.y) &&dist >= 1 && dist <= 3) {
+                dist = calculateDistance(players[i]->positions, target[i]);
+                if (target[i].x >= 0 && target[i].x <= 9 && target[i].y >= 0 && target[i].y <= 9 &&!(target[i].x == players[enemy]->positions.x && target[i].y == players[enemy]->positions.y) &&dist >= 1 && dist <= 3) {
                     valid = 1;
                 } else {
                     printf("Try another coordinate \n");
@@ -331,11 +350,11 @@ void round(Player *p1,Player *p2 ,int roundNumber,RoundLog *log){
     }
     for(i=0; i <2 ;i++){//pokemon swich
         if(action[i]==2){
-            sprintf(part[i],"%s swiched to %s",players[i]->Pokemons[players[i]->currentIndex].name,players[i]->Pokemons[detail[i]].name);
+            sprintf(part[i],"%s swiched to %s",players[i]->pokemons[players[i]->currentIndex].name,players[i]->pokemons[detail[i]].name);
             players[i]->currentIndex  = detail[i];        
         }
     }
-    if(p1->Pokemons[p1->currentIndex].speed >= p2->Pokemon[p2->currentIndex].speed){
+    if(p1->pokemons[p1->currentIndex].speed >= p2->pokemons[p2->currentIndex].speed){
         order[0]=0;
         order[1]=1;
     }else{
@@ -346,11 +365,11 @@ void round(Player *p1,Player *p2 ,int roundNumber,RoundLog *log){
         i = order[turn];
         enemy =1 -i;
         if(action[i]==3){
-            if(target[i].x == players[enemy]->position.x && target[i].y == players[enemy]->position.y){
-                sprintf(part[i], "%s could not move", players[i]->Pokemons[players[i]->currentIndex].name);
+            if(target[i].x == players[enemy]->positions.x && target[i].y == players[enemy]->positions.y){
+                sprintf(part[i], "%s could not move", players[i]->pokemons[players[i]->currentIndex].name);
             }else{
-                players[i]->position=target[i];
-                sprintf(part[i], "%s moved to (%d,%d)", players[i]->Pokemons[players[i]->currentIndex].name, target[i].x, target[i].y);
+                players[i]->positions=target[i];
+                sprintf(part[i], "%s moved to (%d,%d)", players[i]->pokemons[players[i]->currentIndex].name, target[i].x, target[i].y);
             }
         }
     }
@@ -362,12 +381,12 @@ void round(Player *p1,Player *p2 ,int roundNumber,RoundLog *log){
                 sprintf(part[i],"%s couldnt attack (fainted)",players[i]->name);
             }else{
                 applyDamage(players[i], players[enemy],detail[i],part[i]);
-                if(players[enemy]->Pokemons[players[enemy]->currentIndex].currentHP <=0){
+                if(players[enemy]->pokemons[players[enemy]->currentIndex].currentHP <=0){
                     fainted[enemy]=1;
-                    printf("%s fainted...\n",players[enemy]->Pokemons[players[enemy]->currentIndex].name);
+                    printf("%s fainted...\n",players[enemy]->pokemons[players[enemy]->currentIndex].name);
                     for(k = 1;k <6; k++){
                         nextPokeIdx = (players[enemy]->currentIndex +k) % 6;
-                        if(players[enemy]->Pokemons[nextPokeIdx].currentHP >0){
+                        if(players[enemy]->pokemons[nextPokeIdx].currentHP >0){
                             players[enemy]->currentIndex=nextPokeIdx;
                             break;
                         }
@@ -377,7 +396,7 @@ void round(Player *p1,Player *p2 ,int roundNumber,RoundLog *log){
         }
     }
     log->roundNumber=roundNumber;
-    sprintf(log->summary,"%s - %s",part[0],part[1]);  
+    sprintf(log->summary, "%.95s - %.95s", part[0], part[1]); 
 }
 //8------------------------------------------------------------------Game
 void game(Player *p1,Player *p2){
