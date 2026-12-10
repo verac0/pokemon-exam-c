@@ -246,7 +246,7 @@ void round(Player *p1,Player *p2 ,int roundNumber,RoundLog *log){
     part[1][0] = '\0';
     printf("_____________Round %d__________________\n", roundNumber);
     printBoard(p1,p2);
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < 2; i++) {//action sellection
         do {
             printf("%s:\n1 - Attack\n2 - Change Pokemon\n3 - Move\nChoice: ", players[i]->name);
             if (scanf("%d",&action[i]) != 1) {
@@ -303,10 +303,49 @@ void round(Player *p1,Player *p2 ,int roundNumber,RoundLog *log){
             players[i]->currentIndex  = detail[i];        
         }
     }
-    
-
-    
-    
+    if(p1->Pokemon[p1->currentIndex].speed >= p2->Pokemon[p1->currentIndex].speed){
+        order[0]=0;
+        order[1]=1;
+    }else{
+        order[0]=1;
+        order[1]=0;
+    }
+    for(turn =0;turn<2;turn++){//move
+        i = order[turn];
+        enemy =1 -i;
+        if(action[i]==3){
+            if(target[i].x == players[enemy]->position.x && target[i].y == players[enemy]->position.y){
+                sprintf(part[i], "%s could not move", players[i]->Pokemons[players[i]->currentIndex].name);
+            }else{
+                players[i]->position=target[i];
+                sprintf(part[i], "%s moved to (%d,%d)", players[i]->Pokemons[players[i]->currentIndex].name, target[i].x, target[i].y);
+            }
+        }
+    }
+    for(turn =0;turn<2;turn++){
+        i =order[turn];
+        enemy=1-i;
+        if(action[i]==1){
+            if(fainted[i]==1){
+                sprintf(part[i],"%s couldnt attack (fainted)",players[i]->name);
+            }else{
+                applyDamage(players[i], players[enemy],detail[i],part[i]);
+                if(players[enemy]->Pokemons[players[enemy]->currentIndex].currentHP <=0){
+                    fainted[enemy]=1;
+                    printf("%s fainted...\n",players[enemy]->Pokemons[players[enemy]->currentIndex].name);
+                    for(k = 1;k <6; k++){
+                        nextPokeIdx = (players[enemy]->currentIndex +k) % 6;
+                        if(players[enemy]->Pokemons[nextPokeIdx].currentHP >0){
+                            players[enemy]->currentIndex=nextPokeIdx;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    log->roundNumber=roundNumber;
+    sprintf(log->summary,"%s - %s",part[0],part[1]);  
 }
 //------------------------------------------------------------------Game
 void game(){
