@@ -402,9 +402,8 @@ void freeMemory(Move **Moves, Pokemon **Pokemons) {
 4- initializePokemons (with dynamic allocation-------done
 5- initialize------ekrar kontrol
 6- printBoard and calculateDistance---------------done
-7- round and applyDamage-------------
-8- game with the battle history------------
-9- freeMemory and memory leak fixes---------
+7- round and applyDamage-------------done
+8- game with the battle history------------done
+9- freeMemory and memory leak fixes---------..
 F- Scanned report------------
 */
-s
