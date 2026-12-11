@@ -307,7 +307,7 @@ void round(Player *p1,Player *p2 ,int roundNumber,RoundLog *log){
     }
     for(i= 0;i<2; i++){
         enemy = 1-i;
-        printf("\n%s (%s)", players[i]->name, players[i]->pokemons[players[i]->currentIndex].name);
+        printf("\n%s (%s)\n", players[i]->name, players[i]->pokemons[players[i]->currentIndex].name);
         if (action[i]== 1) {//atk
             for (j = 0; j< 4; j++) {
                 printf("%d - %s (range %d)\n", j+1,players[i]->pokemons[players[i]->currentIndex].moves[j].name,players[i]->pokemons[players[i]->currentIndex].moves[j].range);
