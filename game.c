@@ -335,7 +335,7 @@ void round(Player *p1,Player *p2 ,int roundNumber,RoundLog *log){
         } else {//move
             valid = 0;
             while (valid == 0) {
-                printf("Enter target coordinate x(left-right)and y(up-down): ");
+                printf("Enter target coordinate x (⇄) and y(↑↓): ");
                 if (scanf("%d %d", &target[i].x, &target[i].y) != 2) {
                     exit(1);
                 }
