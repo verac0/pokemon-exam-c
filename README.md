@@ -1,4 +1,4 @@
-# $\color{#FF8C00}{\textsf{pokemon-exam-c}}$
+# $\color{#FF8C00}{\textsf{Pokemon-Final-exam-c}}$
 Pokemon battle game for Computer Programming 3 final project
 
 ### Compile and Run:
