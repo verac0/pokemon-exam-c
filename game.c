@@ -248,8 +248,8 @@ void applyDamage(Player *attacker,Player *defender,int moveIndex,char text[120])
     Pokemon *defPk= &defender->pokemons[defender->currentIndex];
     Move selectedMove= atkPk->moves[moveIndex];
     int i,j,finDamage;
-    int distance = calculateDistance(attacker->positions,defender->positions);
     float atkStat, defStat,damage,stab;
+    int distance = calculateDistance(attacker->positions,defender->positions);
     if (distance >selectedMove.range) {//___________looks at the range
         printf("%s out of range! (distance: %d, range: %d)\n", selectedMove.name, distance, selectedMove.range);
         sprintf(text, "%s used %s and missed", atkPk->name, selectedMove.name);
