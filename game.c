@@ -348,7 +348,7 @@ void round(Player *p1,Player *p2 ,int roundNumber,RoundLog *log){
             }
         }
     }
-    for(i=0; i <2 ;i++){//pokemon swich
+    for(i=0; i <2 ;i++){//apply pokemon swich
         if(action[i]==2){
             sprintf(part[i],"%s swiched to %s",players[i]->pokemons[players[i]->currentIndex].name,players[i]->pokemons[detail[i]].name);
             players[i]->currentIndex  = detail[i];        
@@ -361,7 +361,7 @@ void round(Player *p1,Player *p2 ,int roundNumber,RoundLog *log){
         order[0]=1;
         order[1]=0;
     }
-    for(turn =0;turn<2;turn++){//move
+    for(turn =0;turn<2;turn++){//apply moves
         i = order[turn];
         enemy =1 -i;
         if(action[i]==3){
@@ -373,7 +373,7 @@ void round(Player *p1,Player *p2 ,int roundNumber,RoundLog *log){
             }
         }
     }
-    for(turn =0;turn<2;turn++){
+    for(turn =0;turn<2;turn++){//apply attacks
         i =order[turn];
         enemy=1-i;
         if(action[i]==1){
